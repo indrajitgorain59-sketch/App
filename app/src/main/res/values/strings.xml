@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Skillora</string>
+    <string name="tagline">Master new craft, one lesson at a time</string>
+    <string name="auth_welcome_title">Learn with clarity and momentum</string>
+    <string name="auth_welcome_subtitle">Curated studio courses, interactive quizzes, and personal study notes synced across your devices.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_my_learning">My Learning</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_profile">Profile</string>
+    <string name="search_courses_hint">Search courses, mentors, topics…</string>
+    <string name="continue_learning">Continue Learning</string>
+    <string name="featured_paths">Featured Courses</string>
+    <string name="all_courses">Browse Catalog</string>
+    <string name="enroll_now">Enroll in Course</string>
+    <string name="enrolled_badge">Enrolled</string>
+    <string name="start_lesson">Start Lesson</string>
+    <string name="continue_course">Continue</string>
+    <string name="mark_completed">Mark Lesson Complete</string>
+    <string name="completed_label">Completed</string>
+    <string name="take_quiz">Take Module Quiz</string>
+    <string name="study_notes">Study Notes</string>
+    <string name="add_note_hint">Capture a key takeaway from this lesson…</string>
+    <string name="save_note">Save Note</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="empty_enrolled_title">Your learning desk is clear</string>
+    <string name="empty_enrolled_subtitle">Enroll in any course from Discover to track lessons, notes, and quiz scores here.</string>
+    <string name="empty_saved_title">No saved courses yet</string>
+    <string name="empty_saved_subtitle">Tap the bookmark icon on any course to save it for later.</string>
+    <string name="empty_notes_title">No study notes yet</string>
+    <string name="empty_notes_subtitle">Jot down insights while studying any lesson.</string>
+</resources>

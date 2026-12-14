@@ -1,0 +1,6 @@
+{
+  "name": "Skillora",
+  "description": "Interactive course learning app with curated lessons, quizzes, notes, and cloud-synced progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

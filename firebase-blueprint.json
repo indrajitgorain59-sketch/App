@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, daily study goal, streak, and total minutes learned.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in greetings and profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address from Google Sign-In."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Learner daily study goal in minutes (5 to 240)."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current learning streak in days."
+        },
+        "totalMinutesLearned": {
+          "type": "integer",
+          "description": "Cumulative minutes completed across lessons."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyGoalMinutes",
+        "streakDays",
+        "totalMinutesLearned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "Tracks user enrollment, completed lessons, progress percentage, and quiz score for a course.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Catalog course identifier matching document ID."
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Title of the enrolled course."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of completed lesson identifiers."
+        },
+        "lastLessonId": {
+          "type": "string",
+          "description": "Identifier of the most recently opened or completed lesson."
+        },
+        "quizBestScore": {
+          "type": "integer",
+          "description": "Best quiz percentage score (0 to 100)."
+        },
+        "quizAttempts": {
+          "type": "integer",
+          "description": "Total number of quiz attempts."
+        },
+        "progressPercent": {
+          "type": "integer",
+          "description": "Calculated completion percentage (0 to 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when enrolled."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when progress was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseTitle",
+        "completedLessonIds",
+        "lastLessonId",
+        "quizBestScore",
+        "quizAttempts",
+        "progressPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseBookmark": {
+      "title": "CourseBookmark",
+      "description": "Saved/bookmarked course marker for a learner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Catalog course identifier matching document ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal study note authored by the learner on a specific lesson.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Parent course identifier."
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Parent course title."
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Lesson identifier associated with this note."
+        },
+        "lessonTitle": {
+          "type": "string",
+          "description": "Lesson title associated with this note."
+        },
+        "content": {
+          "type": "string",
+          "description": "Study note text content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseTitle",
+        "lessonId",
+        "lessonTitle",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner profile and study preferences."
+    },
+    "/users/{userId}/enrollments/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseEnrollment" },
+      "description": "Course enrollments, completed lessons, and quiz scores for the learner."
+    },
+    "/users/{userId}/bookmarks/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseBookmark" },
+      "description": "Bookmarked courses saved by the learner."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Lesson study notes written by the learner."
+    }
+  }
+}
